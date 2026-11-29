@@ -92,13 +92,19 @@ def detect_wave_window(
     date_120d = _nth_trading_day_ago(120)
 
     def _calc_bottom_obs_idx(t_idx: int, t_price: float) -> int:
-        # Step back up to pre_wave_days, but stop if price rises above 1.2x trough_price
-        # so pre-crash high-altitude bagholders are not counted as bottom accumulation.
+        # Step back up to pre_wave_days, guaranteeing at least 15 trading days (~3 weeks)
+        # unless price was > 1.50x trough_price (true high-altitude bagholders), and using
+        # a 1.35x cap beyond 15 days so sharp 2-3 day market crashes don't truncate to 1 day.
         limit_idx = max(0, t_idx - pre_wave_days)
+        min_obs_idx = max(0, t_idx - min(15, pre_wave_days))
         obs = t_idx
-        price_cap = t_price * 1.20 if t_price > 0 else float("inf")
+        soft_cap = t_price * 1.35 if t_price > 0 else float("inf")
+        hard_cap = t_price * 1.50 if t_price > 0 else float("inf")
         for idx in range(t_idx - 1, limit_idx - 1, -1):
-            if float(df["Close"].iloc[idx]) > price_cap:
+            close_p = float(df["Close"].iloc[idx])
+            if close_p > hard_cap:
+                break
+            if idx < min_obs_idx and close_p > soft_cap:
                 break
             obs = idx
         return obs
