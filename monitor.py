@@ -790,6 +790,14 @@ def analyze_stock(
             trust_buy_alerts.append(
                 f"投信單日大買 +{chip_flow.trust_chg:,} 張 (佔當日量 {t_vol_pct:.1f}%)"
             )
+        if chip_flow.trust_consec_sell_days >= 3 and chip_flow.trust_consec_sell_lots >= 50:
+            trust_alerts.append(
+                f"投信連續 {chip_flow.trust_consec_sell_days} 天賣超 (累計 -{chip_flow.trust_consec_sell_lots:,} 張、持股佔股本 {chip_flow.trust_pct_capital:.2f}%)"
+            )
+        elif chip_flow.trust_consec_buy_days >= 3 and chip_flow.trust_consec_buy_lots >= 50:
+            trust_buy_alerts.append(
+                f"投信連續 {chip_flow.trust_consec_buy_days} 天認養買超 (累計 +{chip_flow.trust_consec_buy_lots:,} 張、持股佔股本 {chip_flow.trust_pct_capital:.2f}%)"
+            )
 
     official_sell_floor = max(50, int(wave.today_volume_lots * 0.05))
     official_heavy_sell = official_inst_net <= -official_sell_floor

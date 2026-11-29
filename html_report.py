@@ -472,6 +472,14 @@ def generate_html_report(
             status_badges.append(
                 f'<span class="status-pill status-buy">🔥 共振加碼({r.top3_net_buy_count}家)</span>'
             )
+        if r.chip_flow and getattr(r.chip_flow, "trust_consec_sell_days", 0) >= 3:
+            status_badges.append(
+                f'<span class="status-pill status-danger">🏛️ 投信連賣{r.chip_flow.trust_consec_sell_days}天 (-{r.chip_flow.trust_consec_sell_lots:,})</span>'
+            )
+        elif r.chip_flow and getattr(r.chip_flow, "trust_consec_buy_days", 0) >= 3:
+            status_badges.append(
+                f'<span class="status-pill status-buy">🏛️ 投信連買{r.chip_flow.trust_consec_buy_days}天 (+{r.chip_flow.trust_consec_buy_lots:,})</span>'
+            )
         if r.chip_flow and r.chip_flow.margin_pct_capital >= 10.0:
             status_badges.append(
                 f'<span class="status-pill status-warn">⚠️ 高融資水位 ({r.chip_flow.margin_pct_capital:.1f}%)</span>'
@@ -515,9 +523,21 @@ def generate_html_report(
                 if cf.short_available
                 else f'<strong>{cf.short_balance:,} 張</strong> (今日尚未公布)'
             )
+            trust_extra_parts: list[str] = []
+            t_pct = getattr(cf, "trust_pct_capital", 0.0) or 0.0
+            if t_pct > 0:
+                trust_extra_parts.append(f"佔股本 {t_pct:.2f}%")
+            t_cb_d = getattr(cf, "trust_consec_buy_days", 0) or 0
+            t_cs_d = getattr(cf, "trust_consec_sell_days", 0) or 0
+            if t_cb_d >= 2:
+                trust_extra_parts.append(f'<span class="num-pos">連買{t_cb_d}天(+{getattr(cf, "trust_consec_buy_lots", 0):,})</span>')
+            elif t_cs_d >= 2:
+                trust_extra_parts.append(f'<span class="num-neg">連賣{t_cs_d}天(-{getattr(cf, "trust_consec_sell_lots", 0):,})</span>')
+            trust_extra = f" ({' · '.join(trust_extra_parts)})" if trust_extra_parts else ""
+
             flow_parts.append(f'<span>💳 融資：{margin_txt}</span>')
             flow_parts.append(
-                f'<span>🏦 三大法人當日：外資 <span class="{f_cls}">{cf.foreign_chg:+,}</span> ｜ 投信 <span class="{t_cls}">{cf.trust_chg:+,}</span> ｜ 自營 {cf.dealer_chg:+,}</span>'
+                f'<span>🏦 三大法人當日：外資 <span class="{f_cls}">{cf.foreign_chg:+,}</span> ｜ 投信 <span class="{t_cls}">{cf.trust_chg:+,}</span>{trust_extra} ｜ 自營 {cf.dealer_chg:+,}</span>'
             )
             flow_parts.append(f'<span>🔒 融券：{short_txt}</span>')
 

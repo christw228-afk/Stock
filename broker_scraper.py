@@ -55,6 +55,11 @@ class ChipFlowSummary:
     foreign_chg: int = 0
     trust_lots: int = 0
     trust_chg: int = 0
+    trust_pct_capital: float = 0.0
+    trust_consec_buy_days: int = 0
+    trust_consec_buy_lots: int = 0
+    trust_consec_sell_days: int = 0
+    trust_consec_sell_lots: int = 0
     dealer_lots: int = 0
     dealer_chg: int = 0
     margin_balance: int = 0
@@ -276,6 +281,42 @@ def _fetch_latest_margin_from_zcn(stock_id: str) -> tuple[str, int]:
     return "", 0
 
 
+def _fetch_trust_streaks_from_zcl(stock_id: str) -> tuple[int, int, int, int]:
+    """Fetch consecutive buy/sell days & cumulative lots for investment trust (投信) from zcl_{stock_id}.djhtm."""
+    try:
+        soup = _fetch_djhtm_soup(f"/z/zc/zcl/zcl_{stock_id}.djhtm")
+        date_pat = re.compile(r"^\d{2,3}/\d{2}/\d{2}$")
+        daily_nets: list[int] = []
+        for tr in soup.select("table tr"):
+            tds = [td.get_text(strip=True) for td in tr.find_all("td")]
+            if len(tds) >= 5 and date_pat.match(tds[0]):
+                daily_nets.append(_parse_int(tds[2]))
+        if not daily_nets:
+            return 0, 0, 0, 0
+        first = daily_nets[0]
+        if first > 0:
+            days, lots = 0, 0
+            for val in daily_nets:
+                if val > 0:
+                    days += 1
+                    lots += val
+                else:
+                    break
+            return days, lots, 0, 0
+        if first < 0:
+            days, lots = 0, 0
+            for val in daily_nets:
+                if val < 0:
+                    days += 1
+                    lots += abs(val)
+                else:
+                    break
+            return 0, 0, days, lots
+    except Exception:
+        pass
+    return 0, 0, 0, 0
+
+
 def fetch_chip_flow_summary(stock_id: str) -> Optional[ChipFlowSummary]:
     """Fetch institutional & margin balance summary from zcj_{stock_id}.djhtm."""
     try:
@@ -299,6 +340,7 @@ def fetch_chip_flow_summary(stock_id: str) -> Optional[ChipFlowSummary]:
         elif label == "投信持股":
             summary.trust_lots = _parse_int(tds[1])
             summary.trust_chg = _parse_int(tds[2])
+            summary.trust_pct_capital = _parse_pct(tds[3])
             found = True
         elif label == "自營商持股":
             summary.dealer_lots = _parse_int(tds[1])
@@ -320,6 +362,13 @@ def fetch_chip_flow_summary(stock_id: str) -> Optional[ChipFlowSummary]:
         m_date, m_chg = _fetch_latest_margin_from_zcn(stock_id)
         summary.margin_latest_date = m_date
         summary.margin_latest_chg = m_chg
+
+    if found:
+        tb_d, tb_l, ts_d, ts_l = _fetch_trust_streaks_from_zcl(stock_id)
+        summary.trust_consec_buy_days = tb_d
+        summary.trust_consec_buy_lots = tb_l
+        summary.trust_consec_sell_days = ts_d
+        summary.trust_consec_sell_lots = ts_l
 
     return summary if found else None
 
