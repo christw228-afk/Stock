@@ -449,10 +449,11 @@ def _build_branch_status(
         _consecutive_streaks_aligned(full_records, wave.trading_dates, data_date)
     )
 
-    # Market-impact threshold: >= 30 lots AND (>= 2% of today's volume OR >= 0.1% of capital)
-    vol_floor_2pct = max(30, int(wave.today_volume_lots * 0.02))
+    # Market-impact threshold: raise floor on limit-up lock days (low volume noise)
+    min_lot_floor = 80 if wave.today_change_pct >= 9.0 else 30
+    vol_floor_2pct = max(min_lot_floor, int(wave.today_volume_lots * 0.02))
     cap_floor_01pct = (
-        max(30, int(wave.total_shares_lots * 0.001))
+        max(min_lot_floor, int(wave.total_shares_lots * 0.001))
         if wave.total_shares_lots > 0
         else vol_floor_2pct
     )
@@ -799,7 +800,7 @@ def analyze_stock(
                 f"投信連續 {chip_flow.trust_consec_buy_days} 天認養買超 (累計 +{chip_flow.trust_consec_buy_lots:,} 張、持股佔股本 {chip_flow.trust_pct_capital:.2f}%)"
             )
 
-    official_sell_floor = max(50, int(wave.today_volume_lots * 0.05))
+    official_sell_floor = max(100 if wave.today_change_pct >= 9.0 else 50, int(wave.today_volume_lots * 0.05))
     official_heavy_sell = official_inst_net <= -official_sell_floor
     if official_heavy_sell and chip_flow:
         inst_vol_pct = (

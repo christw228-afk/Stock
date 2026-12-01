@@ -30,11 +30,29 @@ def _derive_action_stance(r: StockChipMonitorResult) -> tuple[str, str, str]:
     dom_net = sum(b.today_net_lots for b in r.top_branches)
     margin_chg = cf.margin_chg if (cf is not None and cf.margin_available) else None
 
-    f_heavy_sell = foreign_net <= -max(50, int(vol * 0.05)) if vol > 0 else foreign_net < 0
+    # Limit-up lock protection: low-volume limit-up days should not be marked bearish on small sells
+    if (
+        w.today_change_pct >= 9.0
+        and (r.overall_status in ("sell", "divergent") or foreign_net < 0 or trust_net < 0)
+        and abs(foreign_net) < 200
+        and abs(trust_net) < 200
+        and not r.has_resonance_sell
+    ):
+        lbl = "續抱" if w.gain_from_trough_pct >= 100.0 else "持平"
+        cls = "stance-bull" if lbl == "續抱" else "stance-neutral"
+        return lbl, cls, f"漲停鎖死量縮 ({vol:,}張)，外資 {foreign_net:+,} 屬小額調節"
+
+    f_heavy_sell = foreign_net <= -max(100, int(vol * 0.05)) if vol > 0 else foreign_net <= -100
     f_clear_buy = foreign_net >= max(30, int(vol * 0.02)) if vol > 0 else foreign_net > 0
+    significant_sell = (
+        abs(foreign_net) >= 100
+        or abs(trust_net) >= 100
+        or abs(dom_net) >= 100
+        or r.has_resonance_sell
+    )
 
     if (r.is_chips_to_retail and f_heavy_sell and dom_net <= 0) or (
-        r.overall_status == "sell" and not r.has_resonance_buy and foreign_net <= 0
+        r.overall_status == "sell" and not r.has_resonance_buy and foreign_net <= 0 and significant_sell
     ):
         parts: list[str] = []
         if foreign_net < 0:
