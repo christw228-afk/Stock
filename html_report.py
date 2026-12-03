@@ -330,30 +330,10 @@ def _render_branch_rows(branches: list[TopBranchStatus], today_avg_price: float)
             if br.is_high_turnover
             else ""
         )
-        key_metrics_parts: list[str] = []
-        early_ratio = getattr(br, "early_accum_ratio", None)
-        win_rate = getattr(br, "buy_5d_win_rate", None)
-        win_samples = getattr(br, "buy_5d_sample_count", 0) or 0
-        if early_ratio is None:
-            key_metrics_parts.append("領先建倉：波段過短不計")
-        elif early_ratio > 0:
-            key_metrics_parts.append(f"領先建倉 {early_ratio:.0f}%")
-        if win_rate is not None and win_samples > 0:
-            base_wr = getattr(br, "buy_5d_base_win_rate", None)
-            base_s = f", 基準{base_wr:.0f}%" if base_wr is not None else ""
-            key_metrics_parts.append(f"買後5日勝率 {win_rate:.0f}% ({win_samples}次{base_s})")
-        key_metrics_html = (
-            f'<div class="sub-pct">{" · ".join(key_metrics_parts)}</div>'
-            if key_metrics_parts
-            else ""
-        )
         bar_pct = min(100.0, max(4.0, br.wave_net_lots / max(max_holding, 1) * 100.0))
 
         profit_cls = _signed_cls(br.profit_pct)
         tier_tag = _render_profit_tier_tag(br.profit_tier)
-        vs_cost_txt = (
-            f'<div class="sub-pct">個股均價 {today_avg_price:,.1f} ({br.today_price_vs_cost_pct:+.1f}%)</div>'
-        )
 
         vol_pct_str = f"量 {br.today_net_pct_of_volume:+.1f}%"
         if br.today_net_lots > 0:
@@ -414,7 +394,7 @@ def _render_branch_rows(branches: list[TopBranchStatus], today_avg_price: float)
             f"""
             <tr class="{row_cls}"{row_title}>
               <td class="col-center"><strong>{br.rank}</strong></td>
-              <td><div class="broker-name">{arrow_html}{_esc(br.name)} {key_badge} {geo_badge} {ht_badge}</div>{key_metrics_html}</td>
+              <td><div class="broker-name">{arrow_html}{_esc(br.name)} {key_badge} {geo_badge} {ht_badge}</div></td>
               <td>{_render_period_badge(br.period_tags, br.period_count)}</td>
               <td class="col-right">
                 <strong class="hold-num">{br.wave_net_lots:,}</strong>
@@ -423,7 +403,6 @@ def _render_branch_rows(branches: list[TopBranchStatus], today_avg_price: float)
               <td class="col-center">{_render_sparkline(br.last_10d_holdings, br.last_10d_change)}</td>
               <td class="col-right">
                 <div>{br.avg_cost:,.2f}</div>
-                {vs_cost_txt}
               </td>
               <td class="col-right">
                 <span class="{profit_cls}">{br.profit_pct:+.1f}%</span>
@@ -598,7 +577,7 @@ def generate_html_report(
           <th>多週期交叉</th>
           <th class="col-right">目前持有(張)</th>
           <th class="col-center">近10日走勢</th>
-          <th class="col-right">FIFO成本 / 個股均價</th>
+          <th class="col-right">FIFO成本</th>
           <th class="col-right">較成本高</th>
           <th class="col-right">今日買(張)</th>
           <th class="col-right">今日賣(張)</th>
