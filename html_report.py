@@ -507,68 +507,6 @@ def generate_html_report(
             """
         )
 
-    alert_blocks: list[str] = []
-    all_sell_items = [
-        f'<li><strong>{_esc(r.stock_id)} {_esc(r.stock_name)}</strong>：{_esc(al)}</li>'
-        for r in results
-        for al in r.alerts
-    ]
-    if all_sell_items:
-        alert_blocks.append(f"""
-        <div class="global-alert alert-danger">
-          <div class="global-alert-title">🚨 本土主力大單賣出警示總覽（共 {len(all_sell_items)} 項）</div>
-          <ul>{''.join(all_sell_items)}</ul>
-        </div>
-        """)
-
-    all_foreign_items = [
-        f'<li><strong>{_esc(r.stock_id)} {_esc(r.stock_name)}</strong>：{_esc(fal)}</li>'
-        for r in results
-        for fal in r.foreign_alerts
-    ]
-    if all_foreign_items:
-        alert_blocks.append(f"""
-        <div class="global-alert alert-foreign">
-          <div class="global-alert-title">🌐 外資分點賣出與籌碼流向警示（共 {len(all_foreign_items)} 項）</div>
-          <ul>{''.join(all_foreign_items)}</ul>
-        </div>
-        """)
-
-    all_trust_items = [
-        f'<li><strong>{_esc(r.stock_id)} {_esc(r.stock_name)}</strong>：{_esc(tal)}</li>'
-        for r in results
-        for tal in getattr(r, "trust_alerts", [])
-    ]
-    if all_trust_items:
-        alert_blocks.append(f"""
-        <div class="global-alert alert-danger">
-          <div class="global-alert-title">🏛️ 投信大額賣出警示（共 {len(all_trust_items)} 項）</div>
-          <ul>{''.join(all_trust_items)}</ul>
-        </div>
-        """)
-
-    all_buy_items = [
-        f'<li><strong>{_esc(r.stock_id)} {_esc(r.stock_name)}</strong>：{_esc(bal)}</li>'
-        for r in results
-        for bal in (r.buy_alerts + r.foreign_buy_alerts + getattr(r, "trust_buy_alerts", []))
-    ]
-    if all_buy_items:
-        alert_blocks.append(f"""
-        <div class="global-alert alert-buy">
-          <div class="global-alert-title">📈 主力持續建倉 / 加碼通知（共 {len(all_buy_items)} 項）</div>
-          <ul>{''.join(all_buy_items)}</ul>
-        </div>
-        """)
-
-    if not alert_blocks:
-        alert_blocks.append(f"""
-        <div class="global-alert alert-safe">
-          <div class="global-alert-title">✅ 今日籌碼監控總覽</div>
-          <p>所有監控標的今日前{top_n}大本土主力與外資分點皆無異常大單賣出或重大建倉訊號。</p>
-        </div>
-        """)
-    global_alert_html = "\n".join(alert_blocks)
-
     table_head = """
       <thead>
         <tr>
@@ -1114,8 +1052,6 @@ def generate_html_report(
           </table>
         </div>
       </div>
-
-      {global_alert_html}
     </div>
 
     {''.join(cards_html)}
