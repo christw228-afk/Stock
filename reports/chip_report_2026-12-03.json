@@ -4889,15 +4889,15 @@
       "trust_consec_sell_lots": 0,
       "dealer_lots": 351,
       "dealer_chg": -7,
-      "margin_balance": 5247,
-      "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/02",
-      "margin_latest_chg": -417,
+      "margin_balance": 5254,
+      "margin_chg": 7,
+      "margin_available": true,
+      "margin_latest_date": "",
+      "margin_latest_chg": 0,
       "margin_pct_capital": 3.06,
-      "short_balance": 996,
-      "short_chg": 0,
-      "short_available": false
+      "short_balance": 999,
+      "short_chg": 3,
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/11/27",
@@ -9403,15 +9403,15 @@
       "trust_consec_sell_lots": 0,
       "dealer_lots": 332,
       "dealer_chg": 5,
-      "margin_balance": 14037,
-      "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/02",
-      "margin_latest_chg": 428,
-      "margin_pct_capital": 14.03,
-      "short_balance": 341,
-      "short_chg": 0,
-      "short_available": false
+      "margin_balance": 14497,
+      "margin_chg": 460,
+      "margin_available": true,
+      "margin_latest_date": "",
+      "margin_latest_chg": 0,
+      "margin_pct_capital": 14.49,
+      "short_balance": 349,
+      "short_chg": 8,
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/11/27",
@@ -9422,7 +9422,7 @@
       "concentration_diff": -1.21
     },
     "official_inst_net": -1170,
-    "is_chips_to_retail": false,
+    "is_chips_to_retail": true,
     "excluded_day_traders": [
       {
         "name": "統一-敦南",
@@ -9462,6 +9462,7 @@
       "外資 [台灣摩根士丹利] 連續 4 天淨賣(淨賣超390張)",
       "外資 [港商野村] 單日淨賣超 126 張 (佔當日量 1.7%、賣前持股 33.9%)",
       "外資 [港商野村] 單日賣出 162 張 ≥ 20日均賣2倍 (24×2，淨賣126)",
+      "⚠️ 籌碼轉向散戶：外資當日賣超 1,175 張、融資增加 +460 張",
       "官方三大法人合計賣超 1,170 張 (佔當日量 15.5%：外資 -1,175 / 投信 +0)"
     ],
     "foreign_buy_alerts": [],
@@ -11041,13 +11042,13 @@
       "dealer_chg": 0,
       "margin_balance": 0,
       "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/02",
+      "margin_available": true,
+      "margin_latest_date": "",
       "margin_latest_chg": 0,
       "margin_pct_capital": 0.0,
       "short_balance": 0,
       "short_chg": 0,
-      "short_available": false
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/11/27",
@@ -16067,7 +16068,7 @@
     "has_clear_domestic_main_force": true,
     "chip_flow": {
       "data_date": "12/03",
-      "foreign_lots": 106022,
+      "foreign_lots": 106296,
       "foreign_chg": -5448,
       "trust_lots": 4548,
       "trust_chg": -2,
@@ -16078,15 +16079,15 @@
       "trust_consec_sell_lots": 2,
       "dealer_lots": 4599,
       "dealer_chg": 1070,
-      "margin_balance": 21752,
-      "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/02",
-      "margin_latest_chg": 3171,
-      "margin_pct_capital": 5.47,
-      "short_balance": 624,
-      "short_chg": 0,
-      "short_available": false
+      "margin_balance": 20727,
+      "margin_chg": -1025,
+      "margin_available": true,
+      "margin_latest_date": "",
+      "margin_latest_chg": 0,
+      "margin_pct_capital": 5.21,
+      "short_balance": 1520,
+      "short_chg": 896,
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/11/27",
@@ -23309,7 +23310,7 @@
     "has_clear_domestic_main_force": true,
     "chip_flow": {
       "data_date": "12/03",
-      "foreign_lots": 294853,
+      "foreign_lots": 294706,
       "foreign_chg": 5067,
       "trust_lots": 4290,
       "trust_chg": 143,
@@ -23320,15 +23321,15 @@
       "trust_consec_sell_lots": 0,
       "dealer_lots": 0,
       "dealer_chg": -224,
-      "margin_balance": 12560,
-      "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/02",
-      "margin_latest_chg": -62,
-      "margin_pct_capital": 1.31,
-      "short_balance": 6574,
-      "short_chg": 0,
-      "short_available": false
+      "margin_balance": 12811,
+      "margin_chg": 251,
+      "margin_available": true,
+      "margin_latest_date": "",
+      "margin_latest_chg": 0,
+      "margin_pct_capital": 1.33,
+      "short_balance": 6388,
+      "short_chg": -186,
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/11/27",
@@ -26173,15 +26174,15 @@
       "trust_consec_sell_lots": 0,
       "dealer_lots": 4827,
       "dealer_chg": 135,
-      "margin_balance": 7777,
-      "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/02",
-      "margin_latest_chg": 578,
-      "margin_pct_capital": 7.63,
-      "short_balance": 2220,
-      "short_chg": 0,
-      "short_available": false
+      "margin_balance": 7674,
+      "margin_chg": -103,
+      "margin_available": true,
+      "margin_latest_date": "",
+      "margin_latest_chg": 0,
+      "margin_pct_capital": 7.53,
+      "short_balance": 2011,
+      "short_chg": -209,
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/11/27",
@@ -30664,15 +30665,15 @@
       "trust_consec_sell_lots": 0,
       "dealer_lots": 10,
       "dealer_chg": 10,
-      "margin_balance": 5847,
-      "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/02",
-      "margin_latest_chg": 271,
-      "margin_pct_capital": 14.71,
-      "short_balance": 148,
-      "short_chg": 0,
-      "short_available": false
+      "margin_balance": 5923,
+      "margin_chg": 76,
+      "margin_available": true,
+      "margin_latest_date": "",
+      "margin_latest_chg": 0,
+      "margin_pct_capital": 14.9,
+      "short_balance": 166,
+      "short_chg": 18,
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/11/27",
@@ -30683,7 +30684,7 @@
       "concentration_diff": 1.01
     },
     "official_inst_net": -271,
-    "is_chips_to_retail": false,
+    "is_chips_to_retail": true,
     "excluded_day_traders": [
       {
         "name": "永豐金證券",
@@ -30749,6 +30750,7 @@
     ],
     "foreign_alerts": [
       "外資 [美商高盛] 單日淨賣超 168 張 (佔當日量 4.1%、賣前持股 18.3%)",
+      "⚠️ 籌碼轉向散戶：外資當日賣超 289 張、融資增加 +76 張",
       "官方三大法人合計賣超 271 張 (佔當日量 6.6%：外資 -289 / 投信 +8)"
     ],
     "foreign_buy_alerts": [],
@@ -35695,15 +35697,15 @@
       "trust_consec_sell_lots": 0,
       "dealer_lots": 4,
       "dealer_chg": 0,
-      "margin_balance": 1066,
-      "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/02",
-      "margin_latest_chg": 6,
-      "margin_pct_capital": 0.8,
+      "margin_balance": 1121,
+      "margin_chg": 55,
+      "margin_available": true,
+      "margin_latest_date": "",
+      "margin_latest_chg": 0,
+      "margin_pct_capital": 0.84,
       "short_balance": 5,
       "short_chg": 0,
-      "short_available": false
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/11/27",
@@ -40774,15 +40776,15 @@
       "trust_consec_sell_lots": 0,
       "dealer_lots": 11,
       "dealer_chg": 8,
-      "margin_balance": 895,
-      "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/02",
-      "margin_latest_chg": 88,
-      "margin_pct_capital": 2.97,
-      "short_balance": 35,
-      "short_chg": 0,
-      "short_available": false
+      "margin_balance": 1074,
+      "margin_chg": 179,
+      "margin_available": true,
+      "margin_latest_date": "",
+      "margin_latest_chg": 0,
+      "margin_pct_capital": 3.57,
+      "short_balance": 38,
+      "short_chg": 3,
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/11/27",
