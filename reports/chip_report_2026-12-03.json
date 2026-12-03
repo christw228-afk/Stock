@@ -9529,7 +9529,7 @@
       "latest_close": 30.8,
       "today_change_pct": 0.65,
       "today_volume_lots": 3356,
-      "today_avg_price": 30.46,
+      "today_avg_price": 30.47,
       "wave_total_volume_lots": 53628,
       "total_shares_lots": 79574,
       "gain_from_trough_pct": 46.67,
@@ -9549,7 +9549,7 @@
         "profit_pct": 17.24,
         "profit_tier": "normal",
         "is_high_profit_risk": false,
-        "today_price_vs_cost_pct": 15.95,
+        "today_price_vs_cost_pct": 15.99,
         "today_buy_lots": 0,
         "today_sell_lots": 0,
         "today_net_lots": 0,
@@ -9830,7 +9830,7 @@
             "sell": 0,
             "net": 0,
             "cum": 195,
-            "price": 30.46
+            "price": 30.47
           }
         ],
         "sell_alerts": [],
@@ -9847,7 +9847,7 @@
         "profit_pct": 0.92,
         "profit_tier": "normal",
         "is_high_profit_risk": false,
-        "today_price_vs_cost_pct": -0.2,
+        "today_price_vs_cost_pct": -0.16,
         "today_buy_lots": 0,
         "today_sell_lots": 0,
         "today_net_lots": 0,
@@ -10126,7 +10126,7 @@
             "sell": 0,
             "net": 0,
             "cum": 159,
-            "price": 30.46
+            "price": 30.47
           }
         ],
         "sell_alerts": [],
@@ -10143,7 +10143,7 @@
         "profit_pct": 20.22,
         "profit_tier": "normal",
         "is_high_profit_risk": false,
-        "today_price_vs_cost_pct": 18.89,
+        "today_price_vs_cost_pct": 18.93,
         "today_buy_lots": 0,
         "today_sell_lots": 0,
         "today_net_lots": 0,
@@ -10424,7 +10424,7 @@
             "sell": 0,
             "net": 0,
             "cum": 132,
-            "price": 30.46
+            "price": 30.47
           }
         ],
         "sell_alerts": [],
@@ -10441,7 +10441,7 @@
         "profit_pct": 23.94,
         "profit_tier": "normal",
         "is_high_profit_risk": false,
-        "today_price_vs_cost_pct": 22.58,
+        "today_price_vs_cost_pct": 22.62,
         "today_buy_lots": 0,
         "today_sell_lots": 0,
         "today_net_lots": 0,
@@ -10719,7 +10719,7 @@
             "sell": 0,
             "net": 0,
             "cum": 105,
-            "price": 30.46
+            "price": 30.47
           }
         ],
         "sell_alerts": [],
@@ -10736,7 +10736,7 @@
         "profit_pct": 11.27,
         "profit_tier": "normal",
         "is_high_profit_risk": false,
-        "today_price_vs_cost_pct": 10.04,
+        "today_price_vs_cost_pct": 10.08,
         "today_buy_lots": 0,
         "today_sell_lots": 0,
         "today_net_lots": 0,
@@ -11014,7 +11014,7 @@
             "sell": 0,
             "net": 0,
             "cum": 95,
-            "price": 30.46
+            "price": 30.47
           }
         ],
         "sell_alerts": [],
