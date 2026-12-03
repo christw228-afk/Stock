@@ -710,7 +710,7 @@ def run_once(args: argparse.Namespace) -> None:
             )
             style = "green" if ok else "yellow"
             console.print(f"[{style}]Telegram 通知: {info}[/{style}]")
-            if ok and dated_html:
+            if ok and dated_html and not report_url:
                 ok_doc, info_doc = send_telegram_document(
                     dated_html,
                     caption=f"台股主力籌碼詳細報表 ({results[0].data_date})",
@@ -737,7 +737,7 @@ def run_once(args: argparse.Namespace) -> None:
             )
             style = "green" if ok else "yellow"
             console.print(f"[{style}]Telegram 通知: {info}[/{style}]")
-            if ok and dated_html:
+            if ok and dated_html and not report_url:
                 ok_doc, info_doc = send_telegram_document(
                     dated_html,
                     caption=f"台股主力籌碼詳細報表 ({results[0].data_date})",
