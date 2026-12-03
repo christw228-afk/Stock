@@ -58,6 +58,7 @@ class TopBranchStatus:
     buy_5d_sample_count: int = 0
     is_key_broker: bool = False
     key_broker_reasons: list[str] = field(default_factory=list)
+    recent_records: list[dict] = field(default_factory=list)
     sell_alerts: list[str] = field(default_factory=list)
     buy_alerts: list[str] = field(default_factory=list)
 
@@ -402,11 +403,24 @@ def _build_branch_status(
 
     if wave_records:
         hold = 0
+        history_rows: list[dict] = []
         for rec in wave_records:
             hold = max(0, hold + rec.net_lots)
+            history_rows.append(
+                {
+                    "date": rec.date,
+                    "buy": rec.buy_lots,
+                    "sell": rec.sell_lots,
+                    "net": rec.net_lots,
+                    "cum": hold,
+                    "price": wave.daily_avg_prices.get(rec.date, 0.0),
+                }
+            )
         wave_holding = hold
+        recent_records = history_rows[-30:]
     else:
         wave_holding = max(0, br.net_lots)
+        recent_records = []
     score = float(wave_holding) * period_mult * geo_mult
 
     avg_cost = _compute_fifo_remaining_cost(
@@ -597,6 +611,7 @@ def _build_branch_status(
         buy_5d_sample_count=buy_5d_samples,
         is_key_broker=is_key_broker,
         key_broker_reasons=key_broker_reasons,
+        recent_records=recent_records,
         sell_alerts=branch_alerts,
         buy_alerts=branch_buy_alerts,
     )

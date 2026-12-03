@@ -260,11 +260,17 @@ def _render_branch_rows(branches: list[TopBranchStatus], today_avg_price: float)
         else:
             consec_html = "-"
 
+        recs = getattr(br, "recent_records", None) or []
+        has_recs = len(recs) > 0
+        row_cls = " ".join(c for c in ("row-alert" if br.sell_alerts else "", "branch-row" if has_recs else "") if c)
+        row_title = ' title="點擊展開/收合近期每日進出明細"' if has_recs else ""
+        arrow_html = '<span class="expand-arrow">▸</span>' if has_recs else ""
+
         rows_html.append(
             f"""
-            <tr class="{'row-alert' if br.sell_alerts else ''}">
+            <tr class="{row_cls}"{row_title}>
               <td class="col-center"><strong>{br.rank}</strong></td>
-              <td><div class="broker-name">{_esc(br.name)} {key_badge} {geo_badge} {ht_badge}</div>{key_metrics_html}</td>
+              <td><div class="broker-name">{arrow_html}{_esc(br.name)} {key_badge} {geo_badge} {ht_badge}</div>{key_metrics_html}</td>
               <td>{_render_period_badge(br.period_tags, br.period_count)}</td>
               <td class="col-right">
                 <strong class="hold-num">{br.wave_net_lots:,}</strong>
@@ -287,6 +293,50 @@ def _render_branch_rows(branches: list[TopBranchStatus], today_avg_price: float)
             </tr>
             """
         )
+        if has_recs:
+            hist_trs = []
+            for item in reversed(recs):
+                d_str = item["date"] if isinstance(item, dict) else item.date
+                b_val = item["buy"] if isinstance(item, dict) else item.buy
+                s_val = item["sell"] if isinstance(item, dict) else item.sell
+                n_val = item["net"] if isinstance(item, dict) else item.net
+                c_val = item["cum"] if isinstance(item, dict) else item.cum
+                p_val = item["price"] if isinstance(item, dict) else item.price
+                p_txt = f"{p_val:,.2f}" if p_val and p_val > 0 else "-"
+                hist_trs.append(
+                    f'<tr>'
+                    f'<td>{_esc(d_str)}</td>'
+                    f'<td class="col-right">{p_txt}</td>'
+                    f'<td class="col-right num-pos">{b_val:,}</td>'
+                    f'<td class="col-right num-neg">{s_val:,}</td>'
+                    f'<td class="col-right"><span class="{_signed_cls(n_val)}">{n_val:+,}</span></td>'
+                    f'<td class="col-right"><strong>{c_val:,}</strong></td>'
+                    f'</tr>'
+                )
+            rows_html.append(
+                f"""
+                <tr class="branch-detail-row" style="display:none;">
+                  <td colspan="12" class="branch-detail-cell">
+                    <div class="branch-history-wrap">
+                      <div class="branch-history-title">📅 {_esc(br.name)} 近期每日進出明細（近 {len(recs)} 個交易日，最新在最上）</div>
+                      <table class="branch-history-table">
+                        <thead>
+                          <tr>
+                            <th>日期</th>
+                            <th class="col-right">個股均價</th>
+                            <th class="col-right">買進(張)</th>
+                            <th class="col-right">賣出(張)</th>
+                            <th class="col-right">淨買賣(張)</th>
+                            <th class="col-right">區間累計(張)</th>
+                          </tr>
+                        </thead>
+                        <tbody>{''.join(hist_trs)}</tbody>
+                      </table>
+                    </div>
+                  </td>
+                </tr>
+                """
+            )
     return "".join(rows_html)
 
 
@@ -908,6 +958,15 @@ def generate_html_report(
     .branch-table td:nth-child(2) {{ background: #ffffff; }}
     .branch-table tr.row-alert td:nth-child(1),
     .branch-table tr.row-alert td:nth-child(2) {{ background: #fff7f7; }}
+    .branch-row {{ cursor: pointer; transition: background 0.12s ease; }}
+    .branch-row:hover {{ background: #f8fafc; }}
+    .expand-arrow {{ display: inline-block; width: 14px; color: #64748b; transition: transform 0.15s ease; }}
+    .branch-row.expanded .expand-arrow {{ transform: rotate(90deg); color: #1d4ed8; }}
+    .branch-detail-cell {{ background: #f8fafc !important; padding: 10px 18px !important; }}
+    .branch-history-wrap {{ max-width: 720px; background: #ffffff; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }}
+    .branch-history-title {{ padding: 8px 12px; font-size: 12.5px; font-weight: 700; color: #334155; background: #f1f5f9; border-bottom: 1px solid var(--border); }}
+    .branch-history-table {{ width: 100%; font-size: 12px; border-collapse: collapse; }}
+    .branch-history-table th, .branch-history-table td {{ padding: 5px 10px; border-bottom: 1px solid #f1f5f9; position: static !important; box-shadow: none !important; width: auto !important; min-width: 0 !important; }}
     th.sortable {{ cursor: pointer; user-select: none; }}
     th.sortable:hover {{ background: #e2e8f0; }}
     th.sortable::after {{ content: " ⇅"; font-size: 10px; color: #94a3b8; }}
@@ -1048,6 +1107,16 @@ def generate_html_report(
       if (window.location.hash && window.location.hash.length > 1) {{
         activateTab(window.location.hash.slice(1), true);
       }}
+
+      document.querySelectorAll('.branch-row').forEach(function (row) {{
+        row.addEventListener('click', function () {{
+          var detail = row.nextElementSibling;
+          if (!detail || !detail.classList.contains('branch-detail-row')) return;
+          var isOpen = detail.style.display !== 'none';
+          detail.style.display = isOpen ? 'none' : 'table-row';
+          row.classList.toggle('expanded', !isOpen);
+        }});
+      }});
     }})();
   </script>
 </body>
