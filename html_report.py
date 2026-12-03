@@ -256,7 +256,11 @@ def _render_branch_chart(br_name: str, recs: list[Any]) -> str:
         )
 
     # X-axis date ticks (up to 6 evenly spaced)
-    tick_idxs = sorted(set([0, *(int(i * (n - 1) / min(5, max(n - 1, 1))) for i in range(6)), n - 1])) if n > 1 else [0]
+    if n > 1:
+        num_ticks = min(5, n - 1)
+        tick_idxs = sorted(set(int(round(i * (n - 1) / num_ticks)) for i in range(num_ticks + 1)))
+    else:
+        tick_idxs = [0]
     x_ticks_svg: list[str] = []
     v_grid_svg: list[str] = []
     for idx in tick_idxs:
