@@ -966,7 +966,7 @@ def generate_html_report(
     th {{ background: #f8fafc; color: #475569; font-weight: 700; white-space: nowrap; text-align: left; }}
     .col-right {{ text-align: right; font-variant-numeric: tabular-nums; }}
     .col-center {{ text-align: center; }}
-    .row-alert {{ background: #fff7f7; }}
+    .row-alert {{ background: #f0fdf4; }}
     .broker-name {{ font-weight: 700; font-size: 13.5px; white-space: nowrap; }}
     .hold-num {{ color: var(--purple); font-size: 14.5px; }}
     .bar-track {{ width: 82px; height: 5px; background: #e2e8f0; border-radius: 3px; margin-left: auto; margin-top: 4px; }}
@@ -989,8 +989,8 @@ def generate_html_report(
     .tier-high {{ color: #dc2626; }}
     .tier-warn {{ color: #d97706; }}
     .tier-trapped {{ color: #0284c7; }}
-    .cell-alert {{ color: #b91c1c; font-weight: 700; font-size: 12px; }}
-    .cell-buy {{ color: #1d4ed8; font-weight: 700; font-size: 12px; }}
+    .cell-alert {{ color: #15803d; font-weight: 700; font-size: 12px; }}
+    .cell-buy {{ color: #dc2626; font-weight: 700; font-size: 12px; }}
     .cell-ht {{ color: #64748b; font-size: 12px; }}
     .cell-ok {{ color: var(--green); font-weight: 600; }}
     .foreign-box {{ border-top: 2px solid #e2e8f0; background: #f8fafc; }}
@@ -1011,7 +1011,7 @@ def generate_html_report(
     .branch-table td:nth-child(1),
     .branch-table td:nth-child(2) {{ background: #ffffff; }}
     .branch-table tr.row-alert td:nth-child(1),
-    .branch-table tr.row-alert td:nth-child(2) {{ background: #fff7f7; }}
+    .branch-table tr.row-alert td:nth-child(2) {{ background: #f0fdf4; }}
     .branch-row {{ cursor: pointer; transition: background 0.12s ease; }}
     .branch-row:hover {{ background: #f8fafc; }}
     .expand-arrow {{ display: inline-block; width: 14px; color: #64748b; transition: transform 0.15s ease; }}
