@@ -700,6 +700,8 @@ def run_once(args: argparse.Namespace) -> None:
         console.print(f"[{style_gh}]GitHub 上傳: {info_gh}[/{style_gh}]")
 
     report_url = args.report_url or tg_cfg.get("report_url")
+    if not report_url and args.publish_github:
+        report_url = "https://christw228-afk.github.io/Stock/今日分點籌碼分析.html"
     if alert_lines or buy_alert_lines:
         if args.telegram or tg_cfg.get("enabled", False):
             msg = build_telegram_alert_text(results, html_path=dated_html, report_url=report_url)
