@@ -494,15 +494,6 @@ def generate_html_report(
         vol = w.today_volume_lots
         f_vol_pct = f" ({abs(foreign_net) / vol * 100:.1f}%)" if vol > 0 and foreign_net != 0 else ""
 
-        key_names = [
-            f'<span class="badge badge-key" title="{_esc("、".join(getattr(b, "key_broker_reasons", []) or []))}">🌟 {_esc(b.name)}</span>'
-            for b in (r.top_branches + r.foreign_branches)
-            if getattr(b, "is_key_broker", False)
-        ]
-        key_cell = " ".join(key_names[:2]) if key_names else '<span class="num-zero">-</span>'
-        if len(key_names) > 2:
-            key_cell += f' <span class="sub-pct">+{len(key_names) - 2}家</span>'
-
         if cf is not None and cf.margin_available:
             margin_cell = f'<span class="{_signed_cls(cf.margin_chg)}">{cf.margin_chg:+,}</span>'
         else:
@@ -533,7 +524,6 @@ def generate_html_report(
               <td class="col-right"><span class="{_signed_cls(foreign_net)}">{foreign_net:+,}</span><div class="sub-pct">佔量{f_vol_pct or ' 0%'}</div></td>
               <td class="col-right"><span class="{_signed_cls(dom_net)}">{dom_net:+,}</span></td>
               <td class="col-center">{margin_cell}</td>
-              <td>{key_cell}</td>
             </tr>
             """
         )
@@ -1139,7 +1129,6 @@ def generate_html_report(
                 <th class="col-right sortable" data-sort="foreign">外資今日(張)</th>
                 <th class="col-right sortable" data-sort="dom">本土前{top_n}今日(張)</th>
                 <th class="col-center sortable" data-sort="margin">融資變動</th>
-                <th>關鍵分點</th>
               </tr>
             </thead>
             <tbody>{''.join(overview_rows)}</tbody>
