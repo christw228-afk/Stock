@@ -403,24 +403,38 @@ def _build_branch_status(
 
     if wave_records:
         hold = 0
-        history_rows: list[dict] = []
         for rec in wave_records:
             hold = max(0, hold + rec.net_lots)
-            history_rows.append(
-                {
-                    "date": rec.date,
-                    "buy": rec.buy_lots,
-                    "sell": rec.sell_lots,
-                    "net": rec.net_lots,
-                    "cum": hold,
-                    "price": wave.daily_avg_prices.get(rec.date, 0.0),
-                }
-            )
         wave_holding = hold
-        recent_records = history_rows[-30:]
     else:
         wave_holding = max(0, br.net_lots)
-        recent_records = []
+
+    # Build continuous daily chart history over at least 30 market trading days (up to 60)
+    eligible_dates = [d for d in wave.trading_dates if d <= data_date]
+    min_30d_start = eligible_dates[-30] if len(eligible_dates) >= 30 else (eligible_dates[0] if eligible_dates else wave.observation_start)
+    chart_start = max(min(wave.observation_start, min_30d_start), wave.date_60d)
+    chart_dates = [d for d in eligible_dates if d >= chart_start]
+    rec_by_date = {r.date: r for r in full_records}
+    recent_records: list[dict] = []
+    if chart_dates:
+        chart_hold = 0
+        for d in chart_dates:
+            r = rec_by_date.get(d)
+            b_lots = r.buy_lots if r else 0
+            s_lots = r.sell_lots if r else 0
+            n_lots = r.net_lots if r else 0
+            if d >= wave.observation_start:
+                chart_hold = max(0, chart_hold + n_lots)
+            recent_records.append(
+                {
+                    "date": d,
+                    "buy": b_lots,
+                    "sell": s_lots,
+                    "net": n_lots,
+                    "cum": chart_hold,
+                    "price": wave.daily_avg_prices.get(d, 0.0),
+                }
+            )
     score = float(wave_holding) * period_mult * geo_mult
 
     avg_cost = _compute_fifo_remaining_cost(
