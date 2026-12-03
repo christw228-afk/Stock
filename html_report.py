@@ -174,16 +174,16 @@ def _rec_val(item: Any, key: str, default: Any = 0) -> Any:
 
 
 def _render_branch_chart(br_name: str, recs: list[Any]) -> str:
-    """Render synchronized dual-panel SVG chart: stock price line (top) + broker net buy/sell bars (bottom)."""
+    """Render synchronized 3-panel SVG chart: stock price (top), cumulative holding curve (middle), daily net bars (bottom)."""
     if not recs:
         return ""
     n = len(recs)
-    w, h = 760, 272
-    pad_l, pad_r = 16, 60
+    w, h = 760, 326
+    pad_l, pad_r = 16, 62
     plot_w = w - pad_l - pad_r
 
-    # Top panel: price line
-    p_top, p_bot = 14, 108
+    # Panel 1: price line
+    p_top, p_bot = 14, 94
     p_h = p_bot - p_top
     prices = [float(_rec_val(r, "price", 0.0) or 0.0) for r in recs]
     valid_prices = [p for p in prices if p > 0]
@@ -193,8 +193,18 @@ def _render_branch_chart(br_name: str, recs: list[Any]) -> str:
         p_max = p_min + 1.0
     p_mid = (p_min + p_max) / 2.0
 
-    # Bottom panel: net buy/sell bars
-    b_top, b_bot = 132, 236
+    # Panel 2: cumulative holding curve
+    c_top, c_bot = 110, 190
+    c_h = c_bot - c_top
+    cums = [int(_rec_val(r, "cum", 0)) for r in recs]
+    c_min = min(0, min(cums))
+    c_max = max(cums)
+    if c_max <= c_min:
+        c_max = c_min + 10
+    c_mid = (c_min + c_max) / 2.0
+
+    # Panel 3: daily net buy/sell bars
+    b_top, b_bot = 206, 292
     b_h = b_bot - b_top
     nets = [int(_rec_val(r, "net", 0)) for r in recs]
     n_min = min(0, min(nets))
@@ -214,6 +224,9 @@ def _render_branch_chart(br_name: str, recs: list[Any]) -> str:
     def y_price(p: float) -> float:
         return p_top + p_h * (p_max - p) / (p_max - p_min)
 
+    def y_cum(c: int) -> float:
+        return c_top + c_h * (c_max - c) / (c_max - c_min)
+
     def y_net(v: int) -> float:
         return b_top + b_h * (n_max - v) / n_span
 
@@ -227,6 +240,20 @@ def _render_branch_chart(br_name: str, recs: list[Any]) -> str:
         if len(pts) >= 2
         else (f'<circle cx="{pts[0].split(",")[0]}" cy="{pts[0].split(",")[1]}" r="3" fill="#e11d48" />' if pts else "")
     )
+
+    # Cumulative holding polyline + subtle area fill
+    c_pts = [f"{x_at(i):.1f},{y_cum(c):.1f}" for i, c in enumerate(cums)]
+    if len(c_pts) >= 2:
+        area_pts = f"{x_at(0):.1f},{c_bot} " + " ".join(c_pts) + f" {x_at(n - 1):.1f},{c_bot}"
+        cum_svg = (
+            f'<polygon points="{area_pts}" fill="rgba(124, 58, 237, 0.10)" />'
+            f'<polyline fill="none" stroke="#7c3aed" stroke-width="2" points="{" ".join(c_pts)}" />'
+        )
+    elif c_pts:
+        cx0, cy0 = c_pts[0].split(",")
+        cum_svg = f'<circle cx="{cx0}" cy="{cy0}" r="3" fill="#7c3aed" />'
+    else:
+        cum_svg = ""
 
     # Bars
     bar_w = max(3.0, min(14.0, (plot_w / max(n, 1)) * 0.58))
@@ -248,7 +275,7 @@ def _render_branch_chart(br_name: str, recs: list[Any]) -> str:
         p_val = prices[i]
         b_val = int(_rec_val(r, "buy", 0))
         s_val = int(_rec_val(r, "sell", 0))
-        c_val = int(_rec_val(r, "cum", 0))
+        c_val = cums[i]
         hit_rects.append(
             f'<rect class="chart-hit" x="{pad_l + i * step_w:.1f}" y="8" width="{step_w:.1f}" height="{b_bot - 8}" '
             f'fill="transparent" data-x="{cx:.1f}" data-date="{_esc(d_short)}" data-price="{p_val:.2f}" '
@@ -268,8 +295,9 @@ def _render_branch_chart(br_name: str, recs: list[Any]) -> str:
         d_full = str(_rec_val(recs[idx], "date", ""))
         d_short = d_full[5:].replace("-", "/") if len(d_full) >= 10 else d_full
         v_grid_svg.append(f'<line x1="{cx:.1f}" y1="{p_top}" x2="{cx:.1f}" y2="{p_bot}" stroke="#e2e8f0" stroke-width="1" />')
+        v_grid_svg.append(f'<line x1="{cx:.1f}" y1="{c_top}" x2="{cx:.1f}" y2="{c_bot}" stroke="#e2e8f0" stroke-width="1" />')
         v_grid_svg.append(f'<line x1="{cx:.1f}" y1="{b_top}" x2="{cx:.1f}" y2="{b_bot}" stroke="#e2e8f0" stroke-width="1" />')
-        x_ticks_svg.append(f'<text x="{cx:.1f}" y="254" text-anchor="middle" font-size="10.5" fill="#64748b">{_esc(d_short)}</text>')
+        x_ticks_svg.append(f'<text x="{cx:.1f}" y="310" text-anchor="middle" font-size="10.5" fill="#64748b">{_esc(d_short)}</text>')
 
     # Latest point default readout
     last = recs[-1]
@@ -279,30 +307,39 @@ def _render_branch_chart(br_name: str, recs: list[Any]) -> str:
     last_n = nets[-1]
     last_b = int(_rec_val(last, "buy", 0))
     last_s = int(_rec_val(last, "sell", 0))
-    last_c = int(_rec_val(last, "cum", 0))
+    last_c = cums[-1]
     last_cls = _signed_cls(last_n)
     last_p_txt = f"{last_p:,.2f}元" if last_p > 0 else "-"
 
     return f"""
     <div class="branch-history-wrap">
       <div class="branch-history-title">
-        <span>📈 {_esc(br_name)} 股價與進出對照圖（近 {n} 個交易日）</span>
+        <span>📈 {_esc(br_name)} 股價・持倉・進出對照圖（近 {n} 個交易日）</span>
         <span class="chart-readout">
-          <strong>{_esc(last_d_short)}</strong> ｜ 股價 <strong>{last_p_txt}</strong> ｜ 淨買賣 <strong class="{last_cls}">{last_n:+,}張</strong> (買 {last_b:,} / 賣 {last_s:,}) ｜ 累計 <strong>{last_c:,}張</strong>
+          <strong>{_esc(last_d_short)}</strong> ｜ 股價 <strong>{last_p_txt}</strong> ｜ 淨買賣 <strong class="{last_cls}">{last_n:+,}張</strong> (買 {last_b:,} / 賣 {last_s:,}) ｜ 累計 <strong style="color:#7c3aed;">{last_c:,}張</strong>
         </span>
       </div>
       <svg class="branch-svg" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
         <rect x="{pad_l}" y="{p_top}" width="{plot_w}" height="{p_h}" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
         <line x1="{pad_l}" y1="{(p_top + p_bot) / 2:.1f}" x2="{pad_l + plot_w}" y2="{(p_top + p_bot) / 2:.1f}" stroke="#e2e8f0" stroke-width="1" />
+        <rect x="{pad_l}" y="{c_top}" width="{plot_w}" height="{c_h}" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        <line x1="{pad_l}" y1="{(c_top + c_bot) / 2:.1f}" x2="{pad_l + plot_w}" y2="{(c_top + c_bot) / 2:.1f}" stroke="#e2e8f0" stroke-width="1" />
         <rect x="{pad_l}" y="{b_top}" width="{plot_w}" height="{b_h}" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
         <line x1="{pad_l}" y1="{y_zero:.1f}" x2="{pad_l + plot_w}" y2="{y_zero:.1f}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
         {''.join(v_grid_svg)}
         {price_line}
+        {cum_svg}
         {''.join(bars_svg)}
+        <text x="{pad_l + 6}" y="{p_top + 13}" font-size="10" font-weight="700" fill="#e11d48">股價</text>
+        <text x="{pad_l + 6}" y="{c_top + 13}" font-size="10" font-weight="700" fill="#7c3aed">累計持倉(張)</text>
+        <text x="{pad_l + 6}" y="{b_top + 13}" font-size="10" font-weight="700" fill="#475569">每日淨買賣</text>
         <line class="chart-crosshair" x1="{x_at(n - 1):.1f}" y1="{p_top}" x2="{x_at(n - 1):.1f}" y2="{b_bot}" stroke="#334155" stroke-width="1" stroke-dasharray="3,3" style="opacity:0.45;" />
         <text x="{pad_l + plot_w + 5}" y="{p_top + 8}" font-size="10.5" fill="#64748b">{p_max:,.1f}</text>
         <text x="{pad_l + plot_w + 5}" y="{(p_top + p_bot) / 2 + 4:.1f}" font-size="10.5" fill="#64748b">{p_mid:,.1f}</text>
         <text x="{pad_l + plot_w + 5}" y="{p_bot}" font-size="10.5" fill="#64748b">{p_min:,.1f}</text>
+        <text x="{pad_l + plot_w + 5}" y="{c_top + 8}" font-size="10.5" fill="#7c3aed">{c_max:,}</text>
+        <text x="{pad_l + plot_w + 5}" y="{(c_top + c_bot) / 2 + 4:.1f}" font-size="10.5" fill="#7c3aed">{int(round(c_mid)):,}</text>
+        <text x="{pad_l + plot_w + 5}" y="{c_bot}" font-size="10.5" fill="#7c3aed">{c_min:,}</text>
         <text x="{pad_l + plot_w + 5}" y="{b_top + 8}" font-size="10.5" fill="#64748b">{n_max:+,}</text>
         <text x="{pad_l + plot_w + 5}" y="{y_zero + 4:.1f}" font-size="10.5" fill="#64748b">0</text>
         <text x="{pad_l + plot_w + 5}" y="{b_bot}" font-size="10.5" fill="#64748b">{n_min:+,}</text>
