@@ -4,6 +4,9 @@ import argparse
 import csv
 import html
 import json
+import os
+import shutil
+import subprocess
 import time
 import webbrowser
 from dataclasses import asdict
@@ -551,6 +554,54 @@ def export_results(results: list[StockChipMonitorResult], out_dir: Path) -> None
     console.print(f"[bold green]已匯出報表:[/bold green] {csv_path} 與 {json_path}")
 
 
+def publish_to_github(latest_html: Path | None, data_date: str) -> tuple[bool, str]:
+    """Copy latest HTML report to root pages and push reports to GitHub."""
+    if not latest_html or not latest_html.exists():
+        return False, "找不到 latest_report.html，略過上傳 GitHub"
+
+    repo_dir = Path(__file__).resolve().parent
+    shutil.copy2(latest_html, repo_dir / "今日分點籌碼分析.html")
+    shutil.copy2(latest_html, repo_dir / "index.html")
+
+    env = os.environ.copy()
+    local_app = env.get("LOCALAPPDATA", "")
+    extra_bins = [
+        str(Path(local_app) / "Programs" / "MinGit" / "cmd"),
+        str(Path(local_app) / "Programs" / "gh" / "bin"),
+    ]
+    env["PATH"] = os.pathsep.join(extra_bins + [env.get("PATH", "")])
+    git_exe = shutil.which("git", path=env["PATH"]) or "git"
+
+    def _run_git(cmd: list[str]) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [git_exe, "-C", str(repo_dir), *cmd],
+            env=env,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+
+    try:
+        _run_git(["add", "今日分點籌碼分析.html", "index.html", "reports/"])
+        diff = _run_git(["diff", "--staged", "--quiet"])
+        if diff.returncode != 0:
+            cm = _run_git(["commit", "-m", f"Update local chip report ({data_date})"])
+            if cm.returncode != 0:
+                return False, f"Git commit 失敗: {cm.stderr.strip() or cm.stdout.strip()}"
+
+        pull = _run_git(["pull", "--rebase", "--autostash", "origin", "main"])
+        if pull.returncode != 0:
+            return False, f"Git pull --rebase 失敗: {pull.stderr.strip() or pull.stdout.strip()}"
+
+        push = _run_git(["push", "origin", "main"])
+        if push.returncode != 0:
+            return False, f"Git push 失敗: {push.stderr.strip() or push.stdout.strip()}"
+        return True, "GitHub 報表已上傳置換 (main)"
+    except Exception as exc:
+        return False, f"GitHub 上傳發生錯誤: {exc}"
+
+
 def run_once(args: argparse.Namespace) -> None:
     cfg = load_config(Path(args.config))
     defaults = cfg.get("defaults", {})
@@ -643,6 +694,11 @@ def run_once(args: argparse.Namespace) -> None:
                 border_style="cyan",
             )
         )
+    if args.publish_github and latest_html:
+        ok_gh, info_gh = publish_to_github(latest_html, results[0].data_date)
+        style_gh = "green" if ok_gh else "yellow"
+        console.print(f"[{style_gh}]GitHub 上傳: {info_gh}[/{style_gh}]")
+
     report_url = args.report_url or tg_cfg.get("report_url")
     if alert_lines or buy_alert_lines:
         if args.telegram or tg_cfg.get("enabled", False):
@@ -711,6 +767,7 @@ def main() -> None:
     parser.add_argument("--tg-always", action="store_true", help="即使今日無異常也發送 Telegram 正常彙報")
     parser.add_argument("--export", action="store_true", help="匯出今日監控結果至 reports/ (CSV、JSON 與 HTML)")
     parser.add_argument("--report-url", default=None, help="線上報表連結（若設定則附帶於 Telegram 訊息中）")
+    parser.add_argument("--publish-github", action="store_true", help="產生報表後自動上傳置換 GitHub (今日分點籌碼分析.html)")
     parser.add_argument("--html", action="store_true", help="產生可視化 HTML 報表至 reports/")
     parser.add_argument("--open-html", action="store_true", help="產生 HTML 報表並自動以瀏覽器開啟")
     parser.add_argument("--schedule", default=None, help="每日定時執行時間 HH:MM (例如: 15:30)")
