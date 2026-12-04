@@ -590,8 +590,9 @@ def publish_to_github(latest_html: Path | None, data_date: str) -> tuple[bool, s
             if cm.returncode != 0:
                 return False, f"Git commit 失敗: {cm.stderr.strip() or cm.stdout.strip()}"
 
-        pull = _run_git(["pull", "--rebase", "--autostash", "origin", "main"])
+        pull = _run_git(["pull", "--rebase", "--autostash", "-X", "theirs", "origin", "main"])
         if pull.returncode != 0:
+            _run_git(["rebase", "--abort"])
             return False, f"Git pull --rebase 失敗: {pull.stderr.strip() or pull.stdout.strip()}"
 
         push = _run_git(["push", "origin", "main"])
