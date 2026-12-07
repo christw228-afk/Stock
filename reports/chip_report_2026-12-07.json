@@ -4884,15 +4884,15 @@
       "trust_consec_sell_lots": 3,
       "dealer_lots": 360,
       "dealer_chg": 7,
-      "margin_balance": 5286,
-      "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/04",
-      "margin_latest_chg": 32,
-      "margin_pct_capital": 3.08,
-      "short_balance": 938,
-      "short_chg": 0,
-      "short_available": false
+      "margin_balance": 5202,
+      "margin_chg": -84,
+      "margin_available": true,
+      "margin_latest_date": "",
+      "margin_latest_chg": 0,
+      "margin_pct_capital": 3.03,
+      "short_balance": 1010,
+      "short_chg": 72,
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/12/04",
@@ -5015,6 +5015,53 @@
         "sell_lots": 41,
         "net_lots": -22,
         "volume_pct": 0.31
+      }
+    ],
+    "top_buyers": [
+      {
+        "rank": 1,
+        "name": "凱基-台北",
+        "is_foreign": false,
+        "buy_lots": 651,
+        "sell_lots": 504,
+        "net_lots": 147,
+        "volume_pct": 2.06
+      },
+      {
+        "rank": 2,
+        "name": "台新-台南",
+        "is_foreign": false,
+        "buy_lots": 47,
+        "sell_lots": 25,
+        "net_lots": 22,
+        "volume_pct": 0.31
+      },
+      {
+        "rank": 3,
+        "name": "玉山-高雄",
+        "is_foreign": false,
+        "buy_lots": 24,
+        "sell_lots": 3,
+        "net_lots": 21,
+        "volume_pct": 0.29
+      },
+      {
+        "rank": 4,
+        "name": "富邦-永和",
+        "is_foreign": false,
+        "buy_lots": 46,
+        "sell_lots": 26,
+        "net_lots": 20,
+        "volume_pct": 0.28
+      },
+      {
+        "rank": 5,
+        "name": "華南永昌-三重",
+        "is_foreign": false,
+        "buy_lots": 16,
+        "sell_lots": 1,
+        "net_lots": 15,
+        "volume_pct": 0.21
       }
     ]
   },
@@ -9905,15 +9952,15 @@
       "trust_consec_sell_lots": 0,
       "dealer_lots": 335,
       "dealer_chg": 0,
-      "margin_balance": 14825,
-      "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/04",
-      "margin_latest_chg": 328,
-      "margin_pct_capital": 14.81,
-      "short_balance": 362,
-      "short_chg": 0,
-      "short_available": false
+      "margin_balance": 14492,
+      "margin_chg": -333,
+      "margin_available": true,
+      "margin_latest_date": "",
+      "margin_latest_chg": 0,
+      "margin_pct_capital": 14.48,
+      "short_balance": 447,
+      "short_chg": 85,
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/12/04",
@@ -9943,7 +9990,7 @@
     ],
     "trust_alerts": [],
     "trust_buy_alerts": [
-      "投信單日大買 +449 張 (佔當日量 7.0%)"
+      "投信首度進場大買 +449 張 (佔當日量 7.0%)"
     ],
     "top_sellers": [
       {
@@ -9990,6 +10037,53 @@
         "sell_lots": 50,
         "net_lots": -50,
         "volume_pct": 0.77
+      }
+    ],
+    "top_buyers": [
+      {
+        "rank": 1,
+        "name": "國票-敦北法人",
+        "is_foreign": false,
+        "buy_lots": 450,
+        "sell_lots": 3,
+        "net_lots": 447,
+        "volume_pct": 6.91
+      },
+      {
+        "rank": 2,
+        "name": "美商高盛",
+        "is_foreign": true,
+        "buy_lots": 347,
+        "sell_lots": 55,
+        "net_lots": 292,
+        "volume_pct": 4.52
+      },
+      {
+        "rank": 3,
+        "name": "永豐金證券",
+        "is_foreign": false,
+        "buy_lots": 219,
+        "sell_lots": 22,
+        "net_lots": 197,
+        "volume_pct": 3.05
+      },
+      {
+        "rank": 4,
+        "name": "凱基-台北",
+        "is_foreign": false,
+        "buy_lots": 724,
+        "sell_lots": 563,
+        "net_lots": 161,
+        "volume_pct": 2.49
+      },
+      {
+        "rank": 5,
+        "name": "新加坡商瑞銀",
+        "is_foreign": true,
+        "buy_lots": 279,
+        "sell_lots": 173,
+        "net_lots": 106,
+        "volume_pct": 1.64
       }
     ]
   },
@@ -11822,13 +11916,13 @@
       "dealer_chg": 0,
       "margin_balance": 0,
       "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/04",
+      "margin_available": true,
+      "margin_latest_date": "",
       "margin_latest_chg": 0,
       "margin_pct_capital": 0.0,
       "short_balance": 0,
       "short_chg": 0,
-      "short_available": false
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/12/04",
@@ -11968,6 +12062,53 @@
         "sell_lots": 30,
         "net_lots": -30,
         "volume_pct": 0.87
+      }
+    ],
+    "top_buyers": [
+      {
+        "rank": 1,
+        "name": "凱基-站前",
+        "is_foreign": false,
+        "buy_lots": 2230,
+        "sell_lots": 1289,
+        "net_lots": 941,
+        "volume_pct": 27.39
+      },
+      {
+        "rank": 2,
+        "name": "台中銀-豐原",
+        "is_foreign": false,
+        "buy_lots": 49,
+        "sell_lots": 0,
+        "net_lots": 49,
+        "volume_pct": 1.43
+      },
+      {
+        "rank": 3,
+        "name": "港商野村",
+        "is_foreign": true,
+        "buy_lots": 49,
+        "sell_lots": 3,
+        "net_lots": 46,
+        "volume_pct": 1.34
+      },
+      {
+        "rank": 4,
+        "name": "玉山證券",
+        "is_foreign": false,
+        "buy_lots": 40,
+        "sell_lots": 0,
+        "net_lots": 40,
+        "volume_pct": 1.16
+      },
+      {
+        "rank": 5,
+        "name": "新加坡商瑞銀",
+        "is_foreign": true,
+        "buy_lots": 78,
+        "sell_lots": 43,
+        "net_lots": 35,
+        "volume_pct": 1.02
       }
     ]
   },
@@ -16849,7 +16990,7 @@
     "has_clear_domestic_main_force": true,
     "chip_flow": {
       "data_date": "12/07",
-      "foreign_lots": 108222,
+      "foreign_lots": 108153,
       "foreign_chg": 8853,
       "trust_lots": 4603,
       "trust_chg": 58,
@@ -16860,15 +17001,15 @@
       "trust_consec_sell_lots": 0,
       "dealer_lots": 4017,
       "dealer_chg": -206,
-      "margin_balance": 21884,
-      "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/04",
-      "margin_latest_chg": 1157,
-      "margin_pct_capital": 5.51,
-      "short_balance": 981,
-      "short_chg": 0,
-      "short_available": false
+      "margin_balance": 20544,
+      "margin_chg": -1340,
+      "margin_available": true,
+      "margin_latest_date": "",
+      "margin_latest_chg": 0,
+      "margin_pct_capital": 5.17,
+      "short_balance": 738,
+      "short_chg": -243,
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/12/04",
@@ -17043,6 +17184,53 @@
         "sell_lots": 1856,
         "net_lots": -1027,
         "volume_pct": 1.54
+      }
+    ],
+    "top_buyers": [
+      {
+        "rank": 1,
+        "name": "摩根大通",
+        "is_foreign": true,
+        "buy_lots": 4422,
+        "sell_lots": 2174,
+        "net_lots": 2248,
+        "volume_pct": 3.38
+      },
+      {
+        "rank": 2,
+        "name": "美商高盛",
+        "is_foreign": true,
+        "buy_lots": 4429,
+        "sell_lots": 2243,
+        "net_lots": 2186,
+        "volume_pct": 3.28
+      },
+      {
+        "rank": 3,
+        "name": "凱基-台北",
+        "is_foreign": false,
+        "buy_lots": 6614,
+        "sell_lots": 4624,
+        "net_lots": 1990,
+        "volume_pct": 2.99
+      },
+      {
+        "rank": 4,
+        "name": "美林",
+        "is_foreign": true,
+        "buy_lots": 2067,
+        "sell_lots": 536,
+        "net_lots": 1531,
+        "volume_pct": 2.3
+      },
+      {
+        "rank": 5,
+        "name": "港商野村",
+        "is_foreign": true,
+        "buy_lots": 806,
+        "sell_lots": 175,
+        "net_lots": 631,
+        "volume_pct": 0.95
       }
     ]
   },
@@ -24076,7 +24264,7 @@
     "has_clear_domestic_main_force": true,
     "chip_flow": {
       "data_date": "12/07",
-      "foreign_lots": 296868,
+      "foreign_lots": 296866,
       "foreign_chg": 639,
       "trust_lots": 4571,
       "trust_chg": 139,
@@ -24087,15 +24275,15 @@
       "trust_consec_sell_lots": 0,
       "dealer_lots": 277,
       "dealer_chg": 277,
-      "margin_balance": 13545,
-      "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/04",
-      "margin_latest_chg": 734,
-      "margin_pct_capital": 1.41,
-      "short_balance": 6205,
-      "short_chg": 0,
-      "short_available": false
+      "margin_balance": 13211,
+      "margin_chg": -334,
+      "margin_available": true,
+      "margin_latest_date": "",
+      "margin_latest_chg": 0,
+      "margin_pct_capital": 1.37,
+      "short_balance": 5983,
+      "short_chg": -222,
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/12/04",
@@ -24166,7 +24354,100 @@
     "trust_buy_alerts": [
       "投信連續 5 天認養買超 (累計 +2,347 張、持股佔股本 0.48%)"
     ],
-    "top_sellers": []
+    "top_sellers": [
+      {
+        "rank": 1,
+        "name": "台灣摩根士丹利",
+        "is_foreign": true,
+        "buy_lots": 519,
+        "sell_lots": 1120,
+        "net_lots": -601,
+        "volume_pct": 5.38
+      },
+      {
+        "rank": 2,
+        "name": "港商野村",
+        "is_foreign": true,
+        "buy_lots": 0,
+        "sell_lots": 525,
+        "net_lots": -525,
+        "volume_pct": 4.7
+      },
+      {
+        "rank": 3,
+        "name": "台新-敦南",
+        "is_foreign": false,
+        "buy_lots": 8,
+        "sell_lots": 422,
+        "net_lots": -414,
+        "volume_pct": 3.71
+      },
+      {
+        "rank": 4,
+        "name": "新加坡商瑞銀",
+        "is_foreign": true,
+        "buy_lots": 279,
+        "sell_lots": 566,
+        "net_lots": -287,
+        "volume_pct": 2.57
+      },
+      {
+        "rank": 5,
+        "name": "統一-台中",
+        "is_foreign": false,
+        "buy_lots": 12,
+        "sell_lots": 243,
+        "net_lots": -231,
+        "volume_pct": 2.07
+      }
+    ],
+    "top_buyers": [
+      {
+        "rank": 1,
+        "name": "美林",
+        "is_foreign": true,
+        "buy_lots": 1143,
+        "sell_lots": 110,
+        "net_lots": 1033,
+        "volume_pct": 9.24
+      },
+      {
+        "rank": 2,
+        "name": "凱基-台北",
+        "is_foreign": false,
+        "buy_lots": 1224,
+        "sell_lots": 644,
+        "net_lots": 580,
+        "volume_pct": 5.19
+      },
+      {
+        "rank": 3,
+        "name": "兆豐證券",
+        "is_foreign": false,
+        "buy_lots": 450,
+        "sell_lots": 114,
+        "net_lots": 336,
+        "volume_pct": 3.01
+      },
+      {
+        "rank": 4,
+        "name": "元大證券",
+        "is_foreign": false,
+        "buy_lots": 1087,
+        "sell_lots": 755,
+        "net_lots": 332,
+        "volume_pct": 2.97
+      },
+      {
+        "rank": 5,
+        "name": "摩根大通",
+        "is_foreign": true,
+        "buy_lots": 823,
+        "sell_lots": 557,
+        "net_lots": 266,
+        "volume_pct": 2.38
+      }
+    ]
   },
   {
     "stock_id": "3691",
@@ -26894,15 +27175,15 @@
       "trust_consec_sell_lots": 0,
       "dealer_lots": 5023,
       "dealer_chg": 115,
-      "margin_balance": 7600,
-      "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/04",
-      "margin_latest_chg": -74,
-      "margin_pct_capital": 7.46,
-      "short_balance": 1897,
-      "short_chg": 0,
-      "short_available": false
+      "margin_balance": 7448,
+      "margin_chg": -152,
+      "margin_available": true,
+      "margin_latest_date": "",
+      "margin_latest_chg": 0,
+      "margin_pct_capital": 7.31,
+      "short_balance": 1795,
+      "short_chg": -102,
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/12/04",
@@ -27046,6 +27327,53 @@
         "sell_lots": 30,
         "net_lots": -16,
         "volume_pct": 2.42
+      }
+    ],
+    "top_buyers": [
+      {
+        "rank": 1,
+        "name": "永豐金證券",
+        "is_foreign": false,
+        "buy_lots": 142,
+        "sell_lots": 58,
+        "net_lots": 84,
+        "volume_pct": 12.71
+      },
+      {
+        "rank": 2,
+        "name": "富邦-板橋",
+        "is_foreign": false,
+        "buy_lots": 60,
+        "sell_lots": 0,
+        "net_lots": 60,
+        "volume_pct": 9.08
+      },
+      {
+        "rank": 3,
+        "name": "統一",
+        "is_foreign": false,
+        "buy_lots": 35,
+        "sell_lots": 2,
+        "net_lots": 33,
+        "volume_pct": 4.99
+      },
+      {
+        "rank": 4,
+        "name": "中國信託-三重",
+        "is_foreign": false,
+        "buy_lots": 36,
+        "sell_lots": 9,
+        "net_lots": 27,
+        "volume_pct": 4.08
+      },
+      {
+        "rank": 5,
+        "name": "台灣摩根士丹利",
+        "is_foreign": true,
+        "buy_lots": 56,
+        "sell_lots": 30,
+        "net_lots": 26,
+        "volume_pct": 3.93
       }
     ]
   },
@@ -31390,15 +31718,15 @@
       "trust_consec_sell_lots": 0,
       "dealer_lots": 13,
       "dealer_chg": 5,
-      "margin_balance": 5977,
-      "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/04",
-      "margin_latest_chg": 54,
-      "margin_pct_capital": 15.04,
-      "short_balance": 119,
-      "short_chg": 0,
-      "short_available": false
+      "margin_balance": 5831,
+      "margin_chg": -146,
+      "margin_available": true,
+      "margin_latest_date": "",
+      "margin_latest_chg": 0,
+      "margin_pct_capital": 14.67,
+      "short_balance": 107,
+      "short_chg": -12,
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/12/04",
@@ -31556,6 +31884,53 @@
         "sell_lots": 54,
         "net_lots": -41,
         "volume_pct": 3.36
+      }
+    ],
+    "top_buyers": [
+      {
+        "rank": 1,
+        "name": "新加坡商瑞銀",
+        "is_foreign": true,
+        "buy_lots": 129,
+        "sell_lots": 34,
+        "net_lots": 95,
+        "volume_pct": 7.77
+      },
+      {
+        "rank": 2,
+        "name": "國泰證券",
+        "is_foreign": false,
+        "buy_lots": 50,
+        "sell_lots": 13,
+        "net_lots": 37,
+        "volume_pct": 3.03
+      },
+      {
+        "rank": 3,
+        "name": "台灣摩根士丹利",
+        "is_foreign": true,
+        "buy_lots": 64,
+        "sell_lots": 38,
+        "net_lots": 26,
+        "volume_pct": 2.13
+      },
+      {
+        "rank": 4,
+        "name": "華南永昌-板橋",
+        "is_foreign": false,
+        "buy_lots": 22,
+        "sell_lots": 0,
+        "net_lots": 22,
+        "volume_pct": 1.8
+      },
+      {
+        "rank": 5,
+        "name": "富邦-建國",
+        "is_foreign": false,
+        "buy_lots": 20,
+        "sell_lots": 0,
+        "net_lots": 20,
+        "volume_pct": 1.64
       }
     ]
   },
@@ -36449,15 +36824,15 @@
       "trust_consec_sell_lots": 0,
       "dealer_lots": 4,
       "dealer_chg": 0,
-      "margin_balance": 1129,
-      "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/04",
-      "margin_latest_chg": 8,
-      "margin_pct_capital": 0.85,
+      "margin_balance": 1086,
+      "margin_chg": -43,
+      "margin_available": true,
+      "margin_latest_date": "",
+      "margin_latest_chg": 0,
+      "margin_pct_capital": 0.81,
       "short_balance": 4,
       "short_chg": 0,
-      "short_available": false
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/12/04",
@@ -36628,6 +37003,53 @@
         "sell_lots": 20,
         "net_lots": -12,
         "volume_pct": 1.92
+      }
+    ],
+    "top_buyers": [
+      {
+        "rank": 1,
+        "name": "凱基-台北",
+        "is_foreign": false,
+        "buy_lots": 143,
+        "sell_lots": 44,
+        "net_lots": 99,
+        "volume_pct": 15.84
+      },
+      {
+        "rank": 2,
+        "name": "群益金鼎",
+        "is_foreign": false,
+        "buy_lots": 55,
+        "sell_lots": 11,
+        "net_lots": 44,
+        "volume_pct": 7.04
+      },
+      {
+        "rank": 3,
+        "name": "摩根大通",
+        "is_foreign": true,
+        "buy_lots": 47,
+        "sell_lots": 15,
+        "net_lots": 32,
+        "volume_pct": 5.12
+      },
+      {
+        "rank": 4,
+        "name": "台灣摩根士丹利",
+        "is_foreign": true,
+        "buy_lots": 41,
+        "sell_lots": 18,
+        "net_lots": 23,
+        "volume_pct": 3.68
+      },
+      {
+        "rank": 5,
+        "name": "美商高盛",
+        "is_foreign": true,
+        "buy_lots": 35,
+        "sell_lots": 24,
+        "net_lots": 11,
+        "volume_pct": 1.76
       }
     ]
   },
@@ -40979,15 +41401,15 @@
       "trust_consec_sell_lots": 0,
       "dealer_lots": 18,
       "dealer_chg": 2,
-      "margin_balance": 838,
-      "margin_chg": 0,
-      "margin_available": false,
-      "margin_latest_date": "115/12/04",
-      "margin_latest_chg": -236,
-      "margin_pct_capital": 2.78,
-      "short_balance": 63,
-      "short_chg": 0,
-      "short_available": false
+      "margin_balance": 893,
+      "margin_chg": 55,
+      "margin_available": true,
+      "margin_latest_date": "",
+      "margin_latest_chg": 0,
+      "margin_pct_capital": 2.97,
+      "short_balance": 40,
+      "short_chg": -23,
+      "short_available": true
     },
     "weekly_big_holders": {
       "latest_date": "2026/12/04",
@@ -40998,7 +41420,7 @@
       "concentration_diff": -3.39
     },
     "official_inst_net": -487,
-    "is_chips_to_retail": false,
+    "is_chips_to_retail": true,
     "excluded_day_traders": [
       {
         "name": "永豐金證券",
@@ -41111,6 +41533,7 @@
       "外資 [美商高盛] 單日淨賣超 104 張 (佔當日量 1.9%、賣前持股 21.2%)",
       "外資 [港商野村] 單日淨賣超 119 張 (佔當日量 2.2%、賣前持股 33.8%)",
       "外資 [港商野村] 單日賣出 119 張 ≥ 20日均賣2倍 (23×2，淨賣119)",
+      "⚠️ 籌碼轉向散戶：外資當日賣超 489 張、融資增加 +55 張",
       "官方三大法人合計賣超 487 張 (佔當日量 8.9%：外資 -489 / 投信 +0)"
     ],
     "foreign_buy_alerts": [],
@@ -41161,6 +41584,53 @@
         "sell_lots": 157,
         "net_lots": -104,
         "volume_pct": 1.91
+      }
+    ],
+    "top_buyers": [
+      {
+        "rank": 1,
+        "name": "國泰-敦南",
+        "is_foreign": false,
+        "buy_lots": 258,
+        "sell_lots": 184,
+        "net_lots": 74,
+        "volume_pct": 1.36
+      },
+      {
+        "rank": 2,
+        "name": "凱基-文心",
+        "is_foreign": false,
+        "buy_lots": 57,
+        "sell_lots": 0,
+        "net_lots": 57,
+        "volume_pct": 1.05
+      },
+      {
+        "rank": 3,
+        "name": "第一金-光復",
+        "is_foreign": false,
+        "buy_lots": 42,
+        "sell_lots": 2,
+        "net_lots": 40,
+        "volume_pct": 0.73
+      },
+      {
+        "rank": 4,
+        "name": "富邦-陽明",
+        "is_foreign": false,
+        "buy_lots": 64,
+        "sell_lots": 26,
+        "net_lots": 38,
+        "volume_pct": 0.7
+      },
+      {
+        "rank": 5,
+        "name": "元大-復北",
+        "is_foreign": false,
+        "buy_lots": 35,
+        "sell_lots": 0,
+        "net_lots": 35,
+        "volume_pct": 0.64
       }
     ]
   }
