@@ -4336,26 +4336,26 @@
     "concentration_capital_pct": 3.58,
     "has_clear_domestic_main_force": true,
     "chip_flow": {
-      "data_date": "12/18",
-      "foreign_lots": 20545,
-      "foreign_chg": 419,
+      "data_date": "12/21",
+      "foreign_lots": 20794,
+      "foreign_chg": 249,
       "trust_lots": 630,
-      "trust_chg": 112,
+      "trust_chg": 0,
       "trust_pct_capital": 0.37,
-      "trust_consec_buy_days": 1,
-      "trust_consec_buy_lots": 112,
+      "trust_consec_buy_days": 0,
+      "trust_consec_buy_lots": 0,
       "trust_consec_sell_days": 0,
       "trust_consec_sell_lots": 0,
-      "dealer_lots": 373,
-      "dealer_chg": 1,
-      "margin_balance": 5107,
-      "margin_chg": -25,
+      "dealer_lots": 407,
+      "dealer_chg": 35,
+      "margin_balance": 5109,
+      "margin_chg": 0,
       "margin_available": true,
       "margin_latest_date": "",
       "margin_latest_chg": 0,
       "margin_pct_capital": 2.98,
-      "short_balance": 956,
-      "short_chg": 63,
+      "short_balance": 960,
+      "short_chg": 4,
       "short_available": true
     },
     "weekly_big_holders": {
@@ -4366,7 +4366,7 @@
       "concentration_pct": 84.36,
       "concentration_diff": 0.08
     },
-    "official_inst_net": 532,
+    "official_inst_net": 284,
     "is_chips_to_retail": false,
     "excluded_day_traders": [
       {
@@ -4447,7 +4447,7 @@
     "buy_alerts": [],
     "foreign_alerts": [],
     "foreign_buy_alerts": [
-      "官方外資當日大買 +419 張 (佔當日量 11.3%)"
+      "官方外資當日大買 +249 張 (佔當日量 6.7%)"
     ],
     "trust_alerts": [],
     "trust_buy_alerts": [],
@@ -7760,9 +7760,9 @@
     "concentration_capital_pct": 3.88,
     "has_clear_domestic_main_force": true,
     "chip_flow": {
-      "data_date": "12/18",
-      "foreign_lots": 4418,
-      "foreign_chg": 29,
+      "data_date": "12/21",
+      "foreign_lots": 4268,
+      "foreign_chg": -177,
       "trust_lots": 447,
       "trust_chg": 0,
       "trust_pct_capital": 0.45,
@@ -7770,27 +7770,20 @@
       "trust_consec_buy_lots": 0,
       "trust_consec_sell_days": 0,
       "trust_consec_sell_lots": 0,
-      "dealer_lots": 323,
-      "dealer_chg": 19,
-      "margin_balance": 14883,
-      "margin_chg": 4,
+      "dealer_lots": 320,
+      "dealer_chg": -3,
+      "margin_balance": 14972,
+      "margin_chg": 89,
       "margin_available": true,
       "margin_latest_date": "",
       "margin_latest_chg": 0,
-      "margin_pct_capital": 14.87,
-      "short_balance": 393,
-      "short_chg": 15,
+      "margin_pct_capital": 14.96,
+      "short_balance": 403,
+      "short_chg": 10,
       "short_available": true
     },
-    "weekly_big_holders": {
-      "latest_date": "2026/12/18",
-      "big_holder_pct": 77.47,
-      "prev_big_holder_pct": 78.58,
-      "big_holder_diff": -1.11,
-      "concentration_pct": 81.88,
-      "concentration_diff": -0.93
-    },
-    "official_inst_net": 48,
+    "weekly_big_holders": null,
+    "official_inst_net": -180,
     "is_chips_to_retail": false,
     "excluded_day_traders": [],
     "top3_net_sell_count": 0,
@@ -7802,7 +7795,8 @@
     "alerts": [],
     "buy_alerts": [],
     "foreign_alerts": [
-      "外資 [摩根大通] 連續 2 天淨賣(淨賣超63張)"
+      "外資 [摩根大通] 連續 2 天淨賣(淨賣超63張)",
+      "官方三大法人合計賣超 180 張 (佔當日量 6.1%：外資 -177 / 投信 +0)"
     ],
     "foreign_buy_alerts": [],
     "trust_alerts": [],
@@ -9964,9 +9958,9 @@
     "concentration_capital_pct": 1.27,
     "has_clear_domestic_main_force": true,
     "chip_flow": {
-      "data_date": "12/18",
-      "foreign_lots": 587,
-      "foreign_chg": -132,
+      "data_date": "12/21",
+      "foreign_lots": 1119,
+      "foreign_chg": 532,
       "trust_lots": 0,
       "trust_chg": 0,
       "trust_pct_capital": 0.0,
@@ -9975,7 +9969,7 @@
       "trust_consec_sell_days": 0,
       "trust_consec_sell_lots": 0,
       "dealer_lots": 52,
-      "dealer_chg": 10,
+      "dealer_chg": 0,
       "margin_balance": 0,
       "margin_chg": 0,
       "margin_available": true,
@@ -9986,15 +9980,8 @@
       "short_chg": 0,
       "short_available": true
     },
-    "weekly_big_holders": {
-      "latest_date": "2026/12/18",
-      "big_holder_pct": 61.64,
-      "prev_big_holder_pct": 61.33,
-      "big_holder_diff": 0.31,
-      "concentration_pct": 62.37,
-      "concentration_diff": 0.22
-    },
-    "official_inst_net": -122,
+    "weekly_big_holders": null,
+    "official_inst_net": 532,
     "is_chips_to_retail": false,
     "excluded_day_traders": [
       {
@@ -10062,7 +10049,9 @@
       "第4主力 [國泰-台中] 連續 9 天淨買(淨買超162張)"
     ],
     "foreign_alerts": [],
-    "foreign_buy_alerts": [],
+    "foreign_buy_alerts": [
+      "官方外資當日大買 +532 張 (佔當日量 10.7%)"
+    ],
     "trust_alerts": [],
     "trust_buy_alerts": [],
     "top_sellers": [
@@ -14984,26 +14973,26 @@
     "concentration_capital_pct": 1.67,
     "has_clear_domestic_main_force": true,
     "chip_flow": {
-      "data_date": "12/18",
-      "foreign_lots": 78961,
-      "foreign_chg": -5521,
-      "trust_lots": 4116,
-      "trust_chg": -999,
-      "trust_pct_capital": 1.04,
-      "trust_consec_buy_days": 0,
-      "trust_consec_buy_lots": 0,
-      "trust_consec_sell_days": 1,
-      "trust_consec_sell_lots": 999,
-      "dealer_lots": 2817,
-      "dealer_chg": -249,
-      "margin_balance": 22173,
-      "margin_chg": -1088,
+      "data_date": "12/21",
+      "foreign_lots": 76346,
+      "foreign_chg": -2591,
+      "trust_lots": 4596,
+      "trust_chg": 480,
+      "trust_pct_capital": 1.16,
+      "trust_consec_buy_days": 1,
+      "trust_consec_buy_lots": 480,
+      "trust_consec_sell_days": 0,
+      "trust_consec_sell_lots": 0,
+      "dealer_lots": 2294,
+      "dealer_chg": -523,
+      "margin_balance": 22590,
+      "margin_chg": 414,
       "margin_available": true,
       "margin_latest_date": "",
       "margin_latest_chg": 0,
-      "margin_pct_capital": 5.58,
-      "short_balance": 244,
-      "short_chg": -211,
+      "margin_pct_capital": 5.68,
+      "short_balance": 236,
+      "short_chg": -8,
       "short_available": true
     },
     "weekly_big_holders": {
@@ -15014,8 +15003,8 @@
       "concentration_pct": 50.13,
       "concentration_diff": -2.32
     },
-    "official_inst_net": -6769,
-    "is_chips_to_retail": false,
+    "official_inst_net": -2634,
+    "is_chips_to_retail": true,
     "excluded_day_traders": [
       {
         "name": "群益金鼎",
@@ -15129,7 +15118,7 @@
       "外資 [台灣摩根士丹利] 單日淨賣超 2,028 張 (佔當日量 3.5%、賣前持股 15.6%)",
       "外資 [台灣摩根士丹利] 單日賣出 2,162 張 ≥ 20日均賣2倍 (968×2，淨賣2,028)",
       "外資 [台灣摩根士丹利] 連續 4 天淨賣(淨賣超6,159張)",
-      "官方三大法人合計賣超 6,769 張 (佔當日量 11.7%：外資 -5,521 / 投信 -999)"
+      "⚠️ 籌碼轉向散戶：外資當日賣超 2,591 張、融資增加 +414 張"
     ],
     "foreign_buy_alerts": [],
     "trust_alerts": [],
@@ -17299,9 +17288,9 @@
     "concentration_capital_pct": 3.36,
     "has_clear_domestic_main_force": true,
     "chip_flow": {
-      "data_date": "12/18",
-      "foreign_lots": 6501,
-      "foreign_chg": -106,
+      "data_date": "12/21",
+      "foreign_lots": 6649,
+      "foreign_chg": 116,
       "trust_lots": 0,
       "trust_chg": 0,
       "trust_pct_capital": 0.0,
@@ -17309,16 +17298,16 @@
       "trust_consec_buy_lots": 0,
       "trust_consec_sell_days": 0,
       "trust_consec_sell_lots": 0,
-      "dealer_lots": 4751,
-      "dealer_chg": 17,
-      "margin_balance": 7851,
-      "margin_chg": 152,
+      "dealer_lots": 4968,
+      "dealer_chg": 217,
+      "margin_balance": 8287,
+      "margin_chg": 436,
       "margin_available": true,
       "margin_latest_date": "",
       "margin_latest_chg": 0,
-      "margin_pct_capital": 7.71,
-      "short_balance": 1734,
-      "short_chg": -57,
+      "margin_pct_capital": 8.13,
+      "short_balance": 2110,
+      "short_chg": 376,
       "short_available": true
     },
     "weekly_big_holders": {
@@ -17329,8 +17318,8 @@
       "concentration_pct": 63.35,
       "concentration_diff": 0.21
     },
-    "official_inst_net": -89,
-    "is_chips_to_retail": true,
+    "official_inst_net": 333,
+    "is_chips_to_retail": false,
     "excluded_day_traders": [
       {
         "name": "元大證券",
@@ -17428,10 +17417,10 @@
       "第1主力 [元大-內湖] 單日大額淨買 50 張 (佔當日量 2.5%)",
       "第1主力 [元大-內湖] 連續 3 天淨買(淨買超61張)"
     ],
-    "foreign_alerts": [
-      "⚠️ 籌碼轉向散戶：外資當日賣超 106 張、融資增加 +152 張"
+    "foreign_alerts": [],
+    "foreign_buy_alerts": [
+      "官方外資當日大買 +116 張 (佔當日量 5.7%)"
     ],
-    "foreign_buy_alerts": [],
     "trust_alerts": [],
     "trust_buy_alerts": [],
     "top_sellers": [
@@ -21812,9 +21801,9 @@
     "concentration_capital_pct": 7.68,
     "has_clear_domestic_main_force": true,
     "chip_flow": {
-      "data_date": "12/18",
-      "foreign_lots": 8353,
-      "foreign_chg": 301,
+      "data_date": "12/21",
+      "foreign_lots": 8455,
+      "foreign_chg": 99,
       "trust_lots": 56,
       "trust_chg": 0,
       "trust_pct_capital": 0.14,
@@ -21822,16 +21811,16 @@
       "trust_consec_buy_lots": 0,
       "trust_consec_sell_days": 0,
       "trust_consec_sell_lots": 0,
-      "dealer_lots": 86,
-      "dealer_chg": 34,
-      "margin_balance": 5720,
-      "margin_chg": -217,
+      "dealer_lots": 55,
+      "dealer_chg": -31,
+      "margin_balance": 5797,
+      "margin_chg": 77,
       "margin_available": true,
       "margin_latest_date": "",
       "margin_latest_chg": 0,
-      "margin_pct_capital": 14.39,
+      "margin_pct_capital": 14.59,
       "short_balance": 53,
-      "short_chg": -7,
+      "short_chg": 0,
       "short_available": true
     },
     "weekly_big_holders": {
@@ -21842,7 +21831,7 @@
       "concentration_pct": 44.68,
       "concentration_diff": 1.4
     },
-    "official_inst_net": 335,
+    "official_inst_net": 68,
     "is_chips_to_retail": false,
     "excluded_day_traders": [
       {
@@ -26893,9 +26882,9 @@
     "concentration_capital_pct": 3.68,
     "has_clear_domestic_main_force": true,
     "chip_flow": {
-      "data_date": "12/18",
-      "foreign_lots": 2052,
-      "foreign_chg": 1240,
+      "data_date": "12/21",
+      "foreign_lots": 1066,
+      "foreign_chg": -986,
       "trust_lots": 0,
       "trust_chg": 0,
       "trust_pct_capital": 0.0,
@@ -26903,16 +26892,16 @@
       "trust_consec_buy_lots": 0,
       "trust_consec_sell_days": 0,
       "trust_consec_sell_lots": 0,
-      "dealer_lots": 0,
-      "dealer_chg": -6,
-      "margin_balance": 1108,
-      "margin_chg": -39,
+      "dealer_lots": 1,
+      "dealer_chg": 1,
+      "margin_balance": 1565,
+      "margin_chg": 457,
       "margin_available": true,
       "margin_latest_date": "",
       "margin_latest_chg": 0,
-      "margin_pct_capital": 3.68,
-      "short_balance": 226,
-      "short_chg": -269,
+      "margin_pct_capital": 5.2,
+      "short_balance": 217,
+      "short_chg": -9,
       "short_available": true
     },
     "weekly_big_holders": {
@@ -26923,8 +26912,8 @@
       "concentration_pct": 65.54,
       "concentration_diff": 4.46
     },
-    "official_inst_net": 1234,
-    "is_chips_to_retail": false,
+    "official_inst_net": -985,
+    "is_chips_to_retail": true,
     "excluded_day_traders": [
       {
         "name": "富邦證券",
@@ -27015,7 +27004,7 @@
     "top3_net_buy_count": 2,
     "has_resonance_sell": false,
     "has_resonance_buy": false,
-    "overall_status": "buy",
+    "overall_status": "divergent",
     "should_notify_telegram": true,
     "alerts": [],
     "buy_alerts": [
@@ -27024,10 +27013,11 @@
       "第4主力 [第一金-自由] 🆕 新進場建倉 (淨買超 84 張，佔當日量 0.6%)",
       "第4主力 [第一金-自由] 單日買進 88 張 ≥ 20日均買2倍 (6×2，淨買84)"
     ],
-    "foreign_alerts": [],
-    "foreign_buy_alerts": [
-      "官方外資當日大買 +1,240 張 (佔當日量 9.3%)"
+    "foreign_alerts": [
+      "⚠️ 籌碼轉向散戶：外資當日賣超 986 張、融資增加 +457 張",
+      "官方三大法人合計賣超 985 張 (佔當日量 7.4%：外資 -986 / 投信 +0)"
     ],
+    "foreign_buy_alerts": [],
     "trust_alerts": [],
     "trust_buy_alerts": [],
     "top_sellers": [
@@ -31424,9 +31414,9 @@
     "concentration_capital_pct": 2.54,
     "has_clear_domestic_main_force": true,
     "chip_flow": {
-      "data_date": "12/18",
-      "foreign_lots": 8933,
-      "foreign_chg": 73,
+      "data_date": "12/21",
+      "foreign_lots": 7962,
+      "foreign_chg": -1023,
       "trust_lots": 0,
       "trust_chg": 0,
       "trust_pct_capital": 0.0,
@@ -31434,16 +31424,16 @@
       "trust_consec_buy_lots": 0,
       "trust_consec_sell_days": 0,
       "trust_consec_sell_lots": 0,
-      "dealer_lots": 411,
-      "dealer_chg": 62,
-      "margin_balance": 5217,
-      "margin_chg": -182,
+      "dealer_lots": 412,
+      "dealer_chg": 0,
+      "margin_balance": 5977,
+      "margin_chg": 760,
       "margin_available": true,
       "margin_latest_date": "",
       "margin_latest_chg": 0,
-      "margin_pct_capital": 5.43,
-      "short_balance": 467,
-      "short_chg": 3,
+      "margin_pct_capital": 6.22,
+      "short_balance": 537,
+      "short_chg": 70,
       "short_available": true
     },
     "weekly_big_holders": {
@@ -31454,8 +31444,8 @@
       "concentration_pct": 37.91,
       "concentration_diff": 0.85
     },
-    "official_inst_net": 135,
-    "is_chips_to_retail": false,
+    "official_inst_net": -1023,
+    "is_chips_to_retail": true,
     "excluded_day_traders": [
       {
         "name": "永豐金證券",
@@ -31495,13 +31485,16 @@
     "top3_net_buy_count": 1,
     "has_resonance_sell": false,
     "has_resonance_buy": false,
-    "overall_status": "buy",
+    "overall_status": "divergent",
     "should_notify_telegram": true,
     "alerts": [],
     "buy_alerts": [
       "第4主力 [統一-三重] 連續 3 天淨買(淨買超99張)"
     ],
-    "foreign_alerts": [],
+    "foreign_alerts": [
+      "⚠️ 籌碼轉向散戶：外資當日賣超 1,023 張、融資增加 +760 張",
+      "官方三大法人合計賣超 1,023 張 (佔當日量 22.8%：外資 -1,023 / 投信 +0)"
+    ],
     "foreign_buy_alerts": [],
     "trust_alerts": [],
     "trust_buy_alerts": [],
